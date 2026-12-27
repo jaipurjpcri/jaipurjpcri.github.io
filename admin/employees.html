@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehab+ | Employee Management</title>
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .back-link {
+      color: #087f78;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .management-card {
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .field input, .field select {
+      padding: 12px;
+      border: 1px solid #dce5e5;
+      border-radius: 7px;
+      width: 100%;
+      background: white;
+    }
+    .primary-btn {
+      background: #087f78;
+      color: white;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 7px;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+    .record {
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 9px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .record p {
+      color: #718080;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .notice {
+      background: #eaf4f3;
+      color: #075c58;
+      padding: 15px;
+      border-radius: 9px;
+      line-height: 1.6;
+    }
+    @media(max-width:600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="admin-header">
+  <div>
+    <div class="brand">REHAB<span>+</span></div>
+    <p>Central Management System</p>
+  </div>
+  <a class="back-link" href="index.html">← Dashboard</a>
+</header>
+
+<main class="dashboard">
+
+  <section class="welcome">
+    <h2>Employee Management</h2>
+    <p>Manage your network's healthcare and administrative workforce.</p>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Total Employees</p>
+      <h3 id="totalEmployees">0</h3>
+    </div>
+    <div class="stat-card">
+      <p>Active Employees</p>
+      <h3 id="activeEmployees">0</h3>
+    </div>
+  </section>
+
+  <h3 class="section-title">Register New Employee</h3>
+
+  <section class="management-card">
+    <form id="employeeForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="employeeName">Full Name</label>
+          <input id="employeeName" required>
+        </div>
+
+        <div class="field">
+          <label for="employeePhone">Contact Number</label>
+          <input id="employeePhone" type="tel" required>
+        </div>
+
+        <div class="field">
+          <label for="employeeRole">Designation</label>
+          <select id="employeeRole" required>
+            <option value="">Select role</option>
+            <option>Clinic Manager</option>
+            <option>Physiotherapist</option>
+            <option>Clinical Supervisor</option>
+            <option>Operations Manager</option>
+            <option>Receptionist</option>
+            <option>Other Healthcare Professional</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="employeeQualification">Qualification</label>
+          <input id="employeeQualification"
+            placeholder="e.g. BPTh, MPTh">
+        </div>
+
+        <div class="field">
+          <label for="employeeRegistration">Professional Registration</label>
+          <input id="employeeRegistration"
+            placeholder="Registration details, if applicable">
+        </div>
+
+        <div class="field">
+          <label for="employeeType">Employment Type</label>
+          <select id="employeeType">
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Contract</option>
+            <option>Visiting</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="employeeStatus">Employment Status</label>
+          <select id="employeeStatus">
+            <option>Active</option>
+            <option>On Hold</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button type="submit" class="primary-btn">
+        Register Employee
+      </button>
+    </form>
+  </section>
+
+  <h3 class="section-title">Employee Directory</h3>
+  <section id="employeeList">
+    <p>No employee records added yet.</p>
+  </section>
+
+  <div class="notice">
+    <strong>Prototype mode:</strong> Employee entries are temporary
+    browser data. No actual accounts, authentication, salary records
+    or permissions are created here. Do not enter real staff data.
+  </div>
+
+</main>
+</body>
+</html>
