@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehab+ | Patient Management</title>
+  <link rel="stylesheet" href="admin.css">
+
+  <style>
+    .back-link {
+      color: #087f78;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .patient-card {
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .patient-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .patient-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .patient-field label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .patient-field input,
+    .patient-field select,
+    .patient-field textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dce5e5;
+      border-radius: 7px;
+      font-size: 14px;
+      background: white;
+    }
+
+    .patient-field textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .primary-btn {
+      background: #087f78;
+      color: white;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 7px;
+      margin-top: 16px;
+    }
+
+    .notice {
+      background: #eaf4f3;
+      color: #075c58;
+      padding: 15px;
+      border-radius: 9px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    @media(max-width:600px) {
+      .patient-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+  <div>
+    <div class="brand">REHAB<span>+</span></div>
+    <p>Central Management System</p>
+  </div>
+  <a class="back-link" href="index.html">← Dashboard</a>
+</header>
+
+<main class="dashboard">
+
+  <section class="welcome">
+    <h2>Patient Management</h2>
+    <p>Centralised patient registration and rehabilitation coordination.</p>
+  </section>
+
+  <h3 class="section-title">Patient Overview</h3>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Total Patients</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>New Enquiries</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Clinical Review Pending</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Treatment Ongoing</p>
+      <h3>--</h3>
+    </div>
+  </section>
+
+  <h3 class="section-title">Patient Registration Preview</h3>
+
+  <section class="patient-card">
+
+    <form id="patientForm">
+
+      <div class="patient-grid">
+
+        <div class="patient-field">
+          <label for="patientName">Patient Name</label>
+          <input id="patientName" placeholder="Patient full name">
+        </div>
+
+        <div class="patient-field">
+          <label for="patientAge">Age</label>
+          <input id="patientAge" type="number"
+            placeholder="Age">
+        </div>
+
+        <div class="patient-field">
+          <label for="patientPhone">Contact Number</label>
+          <input id="patientPhone" type="tel"
+            placeholder="Contact number">
+        </div>
+
+        <div class="patient-field">
+          <label for="patientService">Required Service</label>
+          <select id="patientService">
+            <option value="">Select service</option>
+            <option>Neuro Rehabilitation</option>
+            <option>Orthopaedic Rehabilitation</option>
+            <option>Geriatric Rehabilitation</option>
+            <option>Cardiopulmonary Rehabilitation</option>
+            <option>General Physiotherapy</option>
+          </select>
+        </div>
+
+        <div class="patient-field">
+          <label for="patientMode">Service Mode</label>
+          <select id="patientMode">
+            <option value="">Select mode</option>
+            <option>Home Rehabilitation</option>
+            <option>Clinic Appointment</option>
+          </select>
+        </div>
+
+        <div class="patient-field">
+          <label for="patientArea">Area / PIN Code</label>
+          <input id="patientArea"
+            placeholder="Patient location">
+        </div>
+
+        <div class="patient-field">
+          <label for="patientSource">Referral Source</label>
+          <select id="patientSource">
+            <option>Website</option>
+            <option>Phone</option>
+            <option>Hospital Referral</option>
+            <option>Doctor Referral</option>
+            <option>Walk-in</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="patient-field">
+          <label for="patientStatus">Initial Status</label>
+          <select id="patientStatus">
+            <option>New Enquiry</option>
+            <option>Contact Pending</option>
+            <option>Clinical Review Pending</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="patient-field" style="margin-top:14px">
+        <label for="patientNotes">Brief Enquiry Notes</label>
+        <textarea id="patientNotes"
+          placeholder="Demo interface only"></textarea>
+      </div>
+
+      <button type="button" class="primary-btn" disabled>
+        Registration — Backend Pending
+      </button>
+
+    </form>
+  </section>
+
+  <h3 class="section-title">Patient Workflow</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">📥</div>
+      <h3>New Enquiry</h3>
+      <p>Patient request received and awaiting contact.</p>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🩺</div>
+      <h3>Clinical Review</h3>
+      <p>Central clinical team reviews patient suitability.</p>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">👨‍⚕️</div>
+      <h3>Therapist Allocation</h3>
+      <p>Allocate an appropriate therapist after approval.</p>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📈</div>
+      <h3>Progress Monitoring</h3>
+      <p>Monitor treatment sessions and clinical outcomes.</p>
+    </div>
+
+  </section>
+
+  <div class="notice">
+    <strong>Security notice:</strong>
+    This is a non-functional interface preview.
+    Patient registration is disabled. GitHub Pages is public,
+    so do not enter or submit real patient information here.
+    Secure authentication and database access must be implemented
+    before patient registration is activated.
+  </div>
+
+</main>
+
+</body>
+</html>
