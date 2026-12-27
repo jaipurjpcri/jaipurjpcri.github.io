@@ -1,0 +1,167 @@
+/* REHAB+ ADMIN DASHBOARD */
+
+:root {
+  --primary: #087f78;
+  --primary-dark: #075c58;
+  --accent: #43a66d;
+  --background: #f4f7f7;
+  --surface: #ffffff;
+  --text: #193334;
+  --muted: #718080;
+  --border: #e3eaea;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+.admin-header {
+  background: var(--surface);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.admin-header p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dashboard {
+  padding: 25px;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: var(--muted);
+}
+
+.section-title {
+  font-size: 17px;
+  margin: 25px 0 15px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.stat-card,
+.module-card {
+  background: var(--surface);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-card h3 {
+  font-size: 27px;
+  margin-top: 12px;
+  color: var(--primary);
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.module-card {
+  transition: 0.2s ease;
+}
+
+.module-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.module-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.module-icon {
+  font-size: 26px;
+  margin-bottom: 13px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e8f5ed;
+  color: #28764b;
+  font-size: 11px;
+}
+
+.notice {
+  margin-top: 25px;
+  background: #eaf4f3;
+  padding: 17px;
+  border-radius: 10px;
+  color: var(--primary-dark);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 750px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header {
+    padding: 15px;
+  }
+}
