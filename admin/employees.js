@@ -1,15 +1,13 @@
-
-// REHAB+ EMPLOYEE MANAGEMENT
-// Temporary browser-only prototype.
-// No real employee accounts or permissions are created.
+/* REHAB+ EMPLOYEE MANAGEMENT
+   Shared browser demo storage only.
+*/
 
 const employeeForm = document.getElementById("employeeForm");
 const employeeList = document.getElementById("employeeList");
-
 const totalEmployees = document.getElementById("totalEmployees");
 const activeEmployees = document.getElementById("activeEmployees");
 
-let employees = [];
+let employees = window.RehabStore.get("employees");
 
 function createButton(label, action) {
   const button = document.createElement("button");
@@ -20,6 +18,10 @@ function createButton(label, action) {
   return button;
 }
 
+function saveEmployees() {
+  window.RehabStore.save("employees", employees);
+}
+
 function renderEmployees() {
   employeeList.replaceChildren();
 
@@ -27,23 +29,24 @@ function renderEmployees() {
   activeEmployees.textContent =
     employees.filter(e => e.status === "Active").length;
 
-  if (employees.length === 0) {
-    const message = document.createElement("p");
-    message.textContent = "No employee records added yet.";
-    employeeList.appendChild(message);
+  if (!employees.length) {
+    employeeList.textContent = "No employee records added yet.";
     return;
   }
 
-  employees.forEach((employee, index) => {
+  employees.forEach(employee => {
     const card = document.createElement("div");
     card.className = "record";
 
     const name = document.createElement("strong");
     name.textContent = employee.name;
 
-    const role = document.createElement("p");
-    role.textContent =
+    const details = document.createElement("p");
+    details.textContent =
       `${employee.role} | ${employee.type} | ${employee.status}`;
+
+    const id = document.createElement("p");
+    id.textContent = `Employee ID: ${employee.id}`;
 
     const qualification = document.createElement("p");
     qualification.textContent =
@@ -57,16 +60,12 @@ function renderEmployees() {
     contact.textContent = `Contact: ${employee.phone}`;
 
     const edit = createButton("Edit employee", () => {
-      const newName = prompt("Employee name:", employee.name);
-      if (newName === null) return;
-      if (!newName.trim()) return alert("Name is required.");
+      const nameValue = prompt("Employee name:", employee.name);
+      if (nameValue === null) return;
+      if (!nameValue.trim()) return alert("Name is required.");
 
-      const newRole = prompt("Designation:", employee.role);
-      if (newRole === null) return;
-
-      employee.name = newName.trim();
-      employee.role = newRole.trim();
-
+      employee.name = nameValue.trim();
+      saveEmployees();
       renderEmployees();
     });
 
@@ -75,20 +74,12 @@ function renderEmployees() {
       () => {
         employee.status =
           employee.status === "Active" ? "Inactive" : "Active";
+        saveEmployees();
         renderEmployees();
       }
     );
 
-    card.append(
-      name,
-      role,
-      qualification,
-      registration,
-      contact,
-      edit,
-      toggle
-    );
-
+    card.append(name, id, details, qualification, registration, contact, edit, toggle);
     employeeList.appendChild(card);
   });
 }
@@ -97,6 +88,7 @@ employeeForm.addEventListener("submit", event => {
   event.preventDefault();
 
   employees.push({
+    id: window.RehabStore.createId(),
     name: document.getElementById("employeeName").value.trim(),
     phone: document.getElementById("employeePhone").value.trim(),
     role: document.getElementById("employeeRole").value,
@@ -106,8 +98,10 @@ employeeForm.addEventListener("submit", event => {
     status: document.getElementById("employeeStatus").value
   });
 
+  saveEmployees();
   employeeForm.reset();
   renderEmployees();
 });
 
 renderEmployees();
+
