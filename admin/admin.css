@@ -165,3 +165,28 @@ body {
     padding: 15px;
   }
 }
+.module-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 5%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 20px;
+}
+
+.module-topbar a {
+  color: #087f72;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.module-topbar a:hover {
+  text-decoration: underline;
+}
+
+.module-topbar span {
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #087f72;
+}
