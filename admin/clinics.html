@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rehab+ | Clinic Management</title>
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .page-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:24px;
+    }
+    .back-link {
+      color:#087f78;
+      text-decoration:none;
+      font-weight:bold;
+    }
+    .management-card {
+      background:white;
+      border:1px solid #e3eaea;
+      border-radius:12px;
+      padding:20px;
+      margin-bottom:20px;
+    }
+    .management-card h3 { margin-bottom:15px; }
+    .form-grid {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .field label { font-size:13px; font-weight:bold; }
+    .field input, .field select {
+      padding:12px;
+      border:1px solid #dce5e5;
+      border-radius:7px;
+      width:100%;
+      font-size:14px;
+      background:white;
+    }
+    .primary-btn {
+      background:#087f78;
+      color:white;
+      border:0;
+      padding:12px 18px;
+      border-radius:7px;
+      margin-top:16px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    .record-list {
+      display:grid;
+      gap:12px;
+    }
+    .record {
+      border:1px solid #e3eaea;
+      padding:15px;
+      border-radius:9px;
+      background:#fff;
+    }
+    .record p {
+      color:#718080;
+      font-size:13px;
+      margin-top:5px;
+    }
+    .record-type {
+      color:#087f78;
+      font-size:11px;
+      font-weight:bold;
+      text-transform:uppercase;
+    }
+    .notice {
+      margin-top:20px;
+      padding:15px;
+      background:#eaf4f3;
+      border-radius:9px;
+      color:#075c58;
+      line-height:1.6;
+    }
+    @media(max-width:600px) {
+      .form-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="admin-header">
+  <div>
+    <div class="brand">REHAB<span>+</span></div>
+    <p>Central Management System</p>
+  </div>
+  <a class="back-link" href="index.html">← Dashboard</a>
+</header>
+
+<main class="dashboard">
+
+  <section class="page-heading">
+    <div class="welcome">
+      <h2>Clinic Management</h2>
+      <p>Manage physical centres and home-service operations.</p>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Physical Clinics</p>
+      <h3>--</h3>
+    </div>
+    <div class="stat-card">
+      <p>Home-Service Zones</p>
+      <h3>--</h3>
+    </div>
+  </section>
+
+  <h3 class="section-title">Register Physical Clinic</h3>
+
+  <section class="management-card">
+    <form id="clinicForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="clinicName">Clinic Name</label>
+          <input id="clinicName" required
+            placeholder="e.g. Rehab+ Chandpole">
+        </div>
+
+        <div class="field">
+          <label for="clinicManager">Clinic Manager</label>
+          <input id="clinicManager"
+            placeholder="Manager name">
+        </div>
+
+        <div class="field">
+          <label for="clinicPhone">Contact Number</label>
+          <input id="clinicPhone" type="tel"
+            placeholder="Clinic contact number">
+        </div>
+
+        <div class="field">
+          <label for="clinicCity">City</label>
+          <input id="clinicCity" value="Jaipur">
+        </div>
+
+        <div class="field">
+          <label for="clinicAddress">Clinic Address</label>
+          <input id="clinicAddress"
+            placeholder="Full clinic address">
+        </div>
+
+        <div class="field">
+          <label for="clinicStatus">Status</label>
+          <select id="clinicStatus">
+            <option value="Planning">Planning</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button class="primary-btn" type="submit">
+        Add Clinic
+      </button>
+    </form>
+  </section>
+
+  <h3 class="section-title">Register Home-Service Zone</h3>
+
+  <section class="management-card">
+    <form id="zoneForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="zoneName">Service Area</label>
+          <input id="zoneName" required
+            placeholder="e.g. Bani Park">
+        </div>
+
+        <div class="field">
+          <label for="zoneCity">City</label>
+          <input id="zoneCity" value="Jaipur">
+        </div>
+
+        <div class="field">
+          <label for="zoneStatus">Availability</label>
+          <select id="zoneStatus">
+            <option value="Planned">Planned</option>
+            <option value="Active">Active</option>
+            <option value="Paused">Paused</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button class="primary-btn" type="submit">
+        Add Service Zone
+      </button>
+    </form>
+  </section>
+
+  <h3 class="section-title">Registered Clinics</h3>
+  <section id="clinicList" class="record-list">
+    <p>No clinic records loaded.</p>
+  </section>
+
+  <h3 class="section-title">Home-Service Zones</h3>
+  <section id="zoneList" class="record-list">
+    <p>No service zones loaded.</p>
+  </section>
+
+  <div class="notice">
+    <strong>Development mode:</strong>
+    This is an interface prototype only. It does not yet save
+    records to a shared database or provide secure user access.
+    Do not enter real patient or employee information.
+  </div>
+
+</main>
+</body>
+</html>
