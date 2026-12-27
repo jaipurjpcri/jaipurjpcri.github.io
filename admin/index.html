@@ -3,35 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rehab+ | Management Portal</title>
-  <meta name="description" content="Rehab+ central management portal.">
-  <link rel="stylesheet" href="../style.css">
+  <title>Rehab+ | Central Admin</title>
+  <link rel="stylesheet" href="admin.css">
 </head>
+
 <body>
-  <header>
-    <h1>REHAB<span>+</span></h1>
-    <p>Central Management Portal</p>
-  </header>
 
-  <main>
-    <h2>Welcome to Rehab+</h2>
-    <p>Manage rehabilitation services through one platform.</p>
+<header class="admin-header">
+  <div>
+    <div class="brand">REHAB<span>+</span></div>
+    <p>Healthcare & Rehabilitation Network</p>
+  </div>
+  <div>
+    <strong>Super Admin</strong>
+    <p>Demo dashboard</p>
+  </div>
+</header>
 
-    <section>
-      <h3>Management Modules</h3>
-      <ul>
-        <li>Clinic Management</li>
-        <li>Staff Management</li>
-        <li>Patient Records</li>
-        <li>Clinical Assessments</li>
-        <li>Home Visit Management</li>
-        <li>Attendance and Payroll</li>
-        <li>Billing and Reports</li>
-      </ul>
-    </section>
+<main class="dashboard">
 
-    <p>Management portal interface — authentication and
-    secure backend integration will be added later.</p>
-  </main>
+  <section class="welcome">
+    <h2>Network Overview</h2>
+    <p>Welcome to your central management dashboard.</p>
+  </section>
+
+  <h3 class="section-title">Network Summary</h3>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Total Clinics</p>
+      <h3>--</h3>
+    </div>
+    <div class="stat-card">
+      <p>Total Employees</p>
+      <h3>--</h3>
+    </div>
+    <div class="stat-card">
+      <p>Registered Patients</p>
+      <h3>--</h3>
+    </div>
+    <div class="stat-card">
+      <p>Home Visits</p>
+      <h3>--</h3>
+    </div>
+  </section>
+
+  <h3 class="section-title">Management Modules</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">🏥</div>
+      <h3>Clinic Management</h3>
+      <p>Add clinics, manage branches and service areas.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">👥</div>
+      <h3>Staff Management</h3>
+      <p>Manage employees, qualifications and assignments.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📋</div>
+      <h3>Patient Records</h3>
+      <p>Manage registrations, enquiries and patient profiles.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🩺</div>
+      <h3>Clinical Assessment</h3>
+      <p>Review cases and manage clinical approvals.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🏠</div>
+      <h3>Home Rehabilitation</h3>
+      <p>Manage bookings, therapist allocation and home visits.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📅</div>
+      <h3>Attendance</h3>
+      <p>Track employee check-in, check-out and leave.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">💰</div>
+      <h3>Payroll</h3>
+      <p>Calculate salaries, incentives and deductions.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🧾</div>
+      <h3>Billing & Finance</h3>
+      <p>Track invoices, collections and expenses.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📊</div>
+      <h3>Reports</h3>
+      <p>Monitor network performance and clinic activity.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <div class="notice">
+    <strong>System development notice</strong><br>
+    This is an interface preview. Authentication, database
+    connections and secure permissions are not yet active.
+    Do not enter real patient or employee information.
+  </div>
+
+</main>
+
 </body>
 </html>
+Build Rehab+ central admin dashboard
