@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehab+ | Billing & Finance</title>
+  <link rel="stylesheet" href="admin.css">
+
+  <style>
+    .finance-card {
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .finance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .finance-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .finance-field label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .finance-field input,
+    .finance-field select,
+    .finance-field textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dce5e5;
+      border-radius: 7px;
+      background: #f8fafb;
+      font-size: 14px;
+    }
+
+    .finance-table-wrap {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .finance-table {
+      width: 100%;
+      min-width: 700px;
+      border-collapse: collapse;
+    }
+
+    .finance-table th,
+    .finance-table td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #edf0f0;
+      font-size: 13px;
+    }
+
+    .finance-table th {
+      background: #f4f8f8;
+    }
+
+    .finance-status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #eaf4f3;
+      color: #087f78;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .finance-notice {
+      background: #eaf4f3;
+      color: #075c58;
+      padding: 15px;
+      border-radius: 9px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    @media(max-width:600px) {
+      .finance-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="module-topbar">
+  <a href="index.html">← Back to Dashboard</a>
+  <span>REHAB+</span>
+</div>
+
+<header class="admin-header">
+  <div>
+    <div class="brand">REHAB<span>+</span></div>
+    <p>Central Financial Management</p>
+  </div>
+  <div>
+    <strong>Finance Department</strong>
+    <p>Billing Module Preview</p>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <section class="welcome">
+    <h2>Billing & Finance Management</h2>
+    <p>Manage patient billing, clinic collections, expenses and financial performance across the Rehab+ network.</p>
+  </section>
+
+  <h3 class="section-title">Financial Overview</h3>
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <p>Total Revenue</p>
+      <h3>₹--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Pending Collections</p>
+      <h3>₹--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Total Expenses</p>
+      <h3>₹--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Net Operating Balance</p>
+      <h3>₹--</h3>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Billing Management</h3>
+
+  <section class="finance-card">
+
+    <h3>Invoice Creation Preview</h3>
+    <p>Proposed patient invoice and service billing interface.</p>
+
+    <div class="finance-grid">
+
+      <div class="finance-field">
+        <label>Invoice Number</label>
+        <input disabled placeholder="Auto-generated invoice ID">
+      </div>
+
+      <div class="finance-field">
+        <label>Patient Reference</label>
+        <input disabled placeholder="Central patient ID">
+      </div>
+
+      <div class="finance-field">
+        <label>Service Category</label>
+        <select disabled>
+          <option>Select service</option>
+          <option>Neuro Rehabilitation</option>
+          <option>Orthopaedic Rehabilitation</option>
+          <option>Geriatric Rehabilitation</option>
+          <option>Cardiopulmonary Rehabilitation</option>
+          <option>General Physiotherapy</option>
+        </select>
+      </div>
+
+      <div class="finance-field">
+        <label>Service Mode</label>
+        <select disabled>
+          <option>Select mode</option>
+          <option>Home Rehabilitation</option>
+          <option>Clinic Appointment</option>
+        </select>
+      </div>
+
+      <div class="finance-field">
+        <label>Number of Sessions</label>
+        <input type="number" disabled placeholder="0">
+      </div>
+
+      <div class="finance-field">
+        <label>Rate per Session (₹)</label>
+        <input type="number" disabled placeholder="0">
+      </div>
+
+      <div class="finance-field">
+        <label>Discount (₹)</label>
+        <input type="number" disabled placeholder="0">
+      </div>
+
+      <div class="finance-field">
+        <label>Total Invoice Amount (₹)</label>
+        <input type="number" disabled placeholder="Calculated amount">
+      </div>
+
+      <div class="finance-field">
+        <label>Payment Method</label>
+        <select disabled>
+          <option>Select payment method</option>
+          <option>Cash</option>
+          <option>UPI</option>
+          <option>Card</option>
+          <option>Bank Transfer</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="finance-field">
+        <label>Payment Status</label>
+        <select disabled>
+          <option>Select status</option>
+          <option>Paid</option>
+          <option>Partially Paid</option>
+          <option>Unpaid</option>
+          <option>Refunded</option>
+        </select>
+      </div>
+
+    </div>
+
+    <p>
+      <button type="button" disabled>
+        Generate Invoice — Backend Pending
+      </button>
+    </p>
+
+  </section>
+
+  <h3 class="section-title">Revenue Management</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">🏥</div>
+      <h3>Clinic Revenue</h3>
+      <p>Track revenue generated by individual physical clinics.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🏠</div>
+      <h3>Home Service Revenue</h3>
+      <p>Monitor home rehabilitation collections and earnings.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🧾</div>
+      <h3>Invoice Register</h3>
+      <p>Manage generated invoices and payment records.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">💳</div>
+      <h3>Outstanding Payments</h3>
+      <p>Monitor pending patient collections and dues.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Expense Management</h3>
+
+  <section class="finance-card">
+
+    <h3>Expense Recording Preview</h3>
+
+    <div class="finance-grid">
+
+      <div class="finance-field">
+        <label>Expense Category</label>
+        <select disabled>
+          <option>Select category</option>
+          <option>Rent</option>
+          <option>Employee Salaries</option>
+          <option>Equipment</option>
+          <option>Consumables</option>
+          <option>Marketing</option>
+          <option>Utilities</option>
+          <option>Travel</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="finance-field">
+        <label>Expense Amount (₹)</label>
+        <input type="number" disabled placeholder="0">
+      </div>
+
+      <div class="finance-field">
+        <label>Expense Date</label>
+        <input type="date" disabled>
+      </div>
+
+      <div class="finance-field">
+        <label>Payment Method</label>
+        <select disabled>
+          <option>Select method</option>
+          <option>Cash</option>
+          <option>UPI</option>
+          <option>Bank Transfer</option>
+          <option>Card</option>
+        </select>
+      </div>
+
+    </div>
+
+    <p>
+      <button type="button" disabled>
+        Record Expense — Backend Pending
+      </button>
+    </p>
+
+  </section>
+
+  <h3 class="section-title">Financial Register</h3>
+
+  <div class="finance-table-wrap">
+
+    <table class="finance-table">
+      <thead>
+        <tr>
+          <th>Reference ID</th>
+          <th>Date</th>
+          <th>Transaction Type</th>
+          <th>Clinic / Unit</th>
+          <th>Amount</th>
+          <th>Payment Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>--</td>
+          <td>--</td>
+          <td>Financial records pending</td>
+          <td>--</td>
+          <td>₹--</td>
+          <td>
+            <span class="finance-status">Awaiting Data</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <h3 class="section-title">Financial Reports</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">📊</div>
+      <h3>Monthly Revenue</h3>
+      <p>Review monthly income and collection trends.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📉</div>
+      <h3>Expense Reports</h3>
+      <p>Analyse operating expenses across the network.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">💰</div>
+      <h3>Profit & Loss</h3>
+      <p>Review income, expenditure and operating results.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🏥</div>
+      <h3>Unit-wise Performance</h3>
+      <p>Compare financial performance across clinics and service zones.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <div class="finance-notice">
+    <strong>Development notice:</strong>
+    This is a non-functional interface preview. No real
+    patient billing, financial transactions or expense
+    records are being stored. Secure authentication,
+    database integration, financial permissions and
+    appropriate accounting controls are required before use.
+  </div>
+
+</main>
+
+</body>
+</html>
