@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehab+ | Attendance & Workforce</title>
+  <link rel="stylesheet" href="admin.css">
+
+  <style>
+    .workforce-card {
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .workforce-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .workforce-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .workforce-field label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .workforce-field input,
+    .workforce-field select,
+    .workforce-field textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dce5e5;
+      border-radius: 7px;
+      background: #f8fafb;
+      font-size: 14px;
+    }
+
+    .workforce-table-wrap {
+      overflow-x: auto;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e3eaea;
+      margin: 20px 0;
+    }
+
+    .workforce-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    .workforce-table th,
+    .workforce-table td {
+      text-align: left;
+      padding: 14px;
+      border-bottom: 1px solid #edf0f0;
+      font-size: 13px;
+    }
+
+    .workforce-table th {
+      background: #f4f8f8;
+    }
+
+    .workforce-status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #eaf4f3;
+      color: #087f78;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .workforce-notice {
+      background: #eaf4f3;
+      color: #075c58;
+      padding: 15px;
+      border-radius: 9px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    @media(max-width:600px) {
+      .workforce-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="module-topbar">
+  <a href="index.html">← Back to Dashboard</a>
+  <span>REHAB+</span>
+</div>
+
+<header class="admin-header">
+  <div>
+    <div class="brand">REHAB<span>+</span></div>
+    <p>Central Workforce Management</p>
+  </div>
+  <div>
+    <strong>HR Management</strong>
+    <p>Attendance Module Preview</p>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <section class="welcome">
+    <h2>Attendance & Workforce Management</h2>
+    <p>Monitor employee attendance, shifts, leave and workforce availability across the Rehab+ network.</p>
+  </section>
+
+  <h3 class="section-title">Workforce Overview</h3>
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <p>Total Employees</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Present Today</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Absent Today</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Leave Applications</p>
+      <h3>--</h3>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Attendance Management</h3>
+
+  <section class="workforce-card">
+
+    <h3>Daily Attendance Overview</h3>
+    <p>Attendance recording and verification interface.</p>
+
+    <div class="workforce-grid">
+
+      <div class="workforce-field">
+        <label>Employee ID</label>
+        <input disabled placeholder="Employee ID">
+      </div>
+
+      <div class="workforce-field">
+        <label>Employee Name</label>
+        <input disabled placeholder="Select employee">
+      </div>
+
+      <div class="workforce-field">
+        <label>Attendance Date</label>
+        <input type="date" disabled>
+      </div>
+
+      <div class="workforce-field">
+        <label>Attendance Status</label>
+        <select disabled>
+          <option>Select status</option>
+          <option>Present</option>
+          <option>Absent</option>
+          <option>Half Day</option>
+          <option>On Leave</option>
+          <option>Weekly Off</option>
+        </select>
+      </div>
+
+      <div class="workforce-field">
+        <label>Check-in Time</label>
+        <input type="time" disabled>
+      </div>
+
+      <div class="workforce-field">
+        <label>Check-out Time</label>
+        <input type="time" disabled>
+      </div>
+
+    </div>
+
+    <p>
+      <button type="button" disabled>
+        Attendance Recording — Backend Pending
+      </button>
+    </p>
+
+  </section>
+
+  <h3 class="section-title">Attendance Register</h3>
+
+  <div class="workforce-table-wrap">
+
+    <table class="workforce-table">
+
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Employee Name</th>
+          <th>Department</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>--</td>
+          <td>Employee records pending</td>
+          <td>--</td>
+          <td>--</td>
+          <td>--</td>
+          <td><span class="workforce-status">Awaiting Data</span></td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <h3 class="section-title">Shift Management</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">🌅</div>
+      <h3>Morning Shift</h3>
+      <p>Manage morning duty schedules and assignments.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🌇</div>
+      <h3>Evening Shift</h3>
+      <p>Manage evening duty schedules and assignments.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🗓️</div>
+      <h3>Weekly Off</h3>
+      <p>Manage weekly holidays and duty rotations.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">⏰</div>
+      <h3>Late Attendance</h3>
+      <p>Monitor late arrivals and working-hour deviations.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Leave Management</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">📝</div>
+      <h3>Leave Applications</h3>
+      <p>Review employee leave requests.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">✅</div>
+      <h3>Leave Approval</h3>
+      <p>Manage authorised leave approvals.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📊</div>
+      <h3>Leave Balance</h3>
+      <p>Track employee leave entitlement and usage.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Workforce Reports</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">📅</div>
+      <h3>Monthly Attendance</h3>
+      <p>Review monthly attendance summaries.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📈</div>
+      <h3>Working Hours</h3>
+      <p>Monitor employee working hours and overtime.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <div class="workforce-notice">
+    <strong>Development notice:</strong>
+    This is a non-functional interface preview.
+    Attendance records, employee data and leave applications
+    are not being stored. Secure authentication, database
+    integration and authorised HR permissions are required
+    before operational use.
+  </div>
+
+</main>
+
+</body>
+</html>
