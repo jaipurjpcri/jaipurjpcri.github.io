@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehab+ | Payroll & Incentives</title>
+  <link rel="stylesheet" href="admin.css">
+
+  <style>
+    .payroll-card {
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .payroll-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .payroll-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .payroll-field label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .payroll-field input,
+    .payroll-field select,
+    .payroll-field textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dce5e5;
+      border-radius: 7px;
+      background: #f8fafb;
+      font-size: 14px;
+    }
+
+    .payroll-table-wrap {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .payroll-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+    }
+
+    .payroll-table th,
+    .payroll-table td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #edf0f0;
+      font-size: 13px;
+    }
+
+    .payroll-table th {
+      background: #f4f8f8;
+    }
+
+    .payroll-status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #eaf4f3;
+      color: #087f78;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .payroll-notice {
+      background: #eaf4f3;
+      color: #075c58;
+      padding: 15px;
+      border-radius: 9px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    @media(max-width:600px) {
+      .payroll-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="module-topbar">
+  <a href="index.html">← Back to Dashboard</a>
+  <span>REHAB+</span>
+</div>
+
+<header class="admin-header">
+  <div>
+    <div class="brand">REHAB<span>+</span></div>
+    <p>Central Payroll Management</p>
+  </div>
+  <div>
+    <strong>Finance & HR</strong>
+    <p>Payroll Module Preview</p>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <section class="welcome">
+    <h2>Payroll & Incentive Management</h2>
+    <p>Manage employee salaries, incentives, deductions and monthly payment records across the Rehab+ network.</p>
+  </section>
+
+  <h3 class="section-title">Payroll Overview</h3>
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <p>Total Employees</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Monthly Payroll</p>
+      <h3>₹--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Pending Approvals</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Payments Completed</p>
+      <h3>--</h3>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Salary Structure</h3>
+
+  <section class="payroll-card">
+
+    <h3>Employee Salary Configuration</h3>
+    <p>Proposed salary structure and compensation components.</p>
+
+    <div class="payroll-grid">
+
+      <div class="payroll-field">
+        <label>Employee ID</label>
+        <input disabled placeholder="Employee ID">
+      </div>
+
+      <div class="payroll-field">
+        <label>Employee Name</label>
+        <input disabled placeholder="Select employee">
+      </div>
+
+      <div class="payroll-field">
+        <label>Designation</label>
+        <input disabled placeholder="Employee designation">
+      </div>
+
+      <div class="payroll-field">
+        <label>Employment Type</label>
+        <select disabled>
+          <option>Select employment type</option>
+          <option>Full Time</option>
+          <option>Part Time</option>
+          <option>Visiting</option>
+          <option>Per Session</option>
+          <option>Contract</option>
+        </select>
+      </div>
+
+      <div class="payroll-field">
+        <label>Basic Monthly Salary (₹)</label>
+        <input type="number" disabled placeholder="0">
+      </div>
+
+      <div class="payroll-field">
+        <label>Allowances (₹)</label>
+        <input type="number" disabled placeholder="0">
+      </div>
+
+      <div class="payroll-field">
+        <label>Fixed Incentive (₹)</label>
+        <input type="number" disabled placeholder="0">
+      </div>
+
+      <div class="payroll-field">
+        <label>Other Deductions (₹)</label>
+        <input type="number" disabled placeholder="0">
+      </div>
+
+    </div>
+
+    <p>
+      <button type="button" disabled>
+        Save Salary Structure — Backend Pending
+      </button>
+    </p>
+
+  </section>
+
+  <h3 class="section-title">Incentive Management</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">🏠</div>
+      <h3>Home Visit Incentives</h3>
+      <p>Track approved home-visit-based earnings.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🩺</div>
+      <h3>Session Incentives</h3>
+      <p>Manage approved per-session compensation.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🏆</div>
+      <h3>Performance Bonus</h3>
+      <p>Record authorised performance-based incentives.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">💳</div>
+      <h3>Advance & Recovery</h3>
+      <p>Track employee salary advances and repayments.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Monthly Payroll Register</h3>
+
+  <div class="payroll-table-wrap">
+
+    <table class="payroll-table">
+
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Employee Name</th>
+          <th>Basic Salary</th>
+          <th>Incentives</th>
+          <th>Deductions</th>
+          <th>Net Pay</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>--</td>
+          <td>Payroll records pending</td>
+          <td>--</td>
+          <td>--</td>
+          <td>--</td>
+          <td>--</td>
+          <td>
+            <span class="payroll-status">Awaiting Data</span>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <h3 class="section-title">Payroll Processing</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">📊</div>
+      <h3>Salary Calculation</h3>
+      <p>Calculate monthly earnings using approved payroll rules.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📋</div>
+      <h3>Payroll Verification</h3>
+      <p>Verify attendance, incentives and deductions.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">✅</div>
+      <h3>Payroll Approval</h3>
+      <p>Obtain authorised approval before payment.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🏦</div>
+      <h3>Payment Tracking</h3>
+      <p>Track payment dates and transaction references.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <div class="payroll-notice">
+    <strong>Development notice:</strong>
+    This is a non-functional interface preview.
+    Salary information, employee financial details and payment
+    records are not being stored. Secure authentication,
+    database integration and authorised payroll permissions
+    are required before operational use. Actual bank transfers
+    will require a separate authorised payment integration.
+  </div>
+
+</main>
+
+</body>
+</html>
