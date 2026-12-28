@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehab+ | Therapist Allocation</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<div class="module-topbar">
+  <a href="index.html">← Back to Dashboard</a>
+  <span>REHAB+</span>
+</div>
+
+<main class="dashboard">
+
+  <section class="welcome">
+    <h2>Therapist Allocation</h2>
+    <p>Coordinate qualified therapists across clinics and home-service zones.</p>
+  </section>
+
+  <h3 class="section-title">Allocation Overview</h3>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <p>Cases Awaiting Allocation</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Available Therapists</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Active Assignments</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Unassigned Visits</p>
+      <h3>--</h3>
+    </div>
+  </section>
+
+  <h3 class="section-title">Allocation Requirements</h3>
+
+  <section class="patient-card">
+
+    <div class="notice">
+      <strong>Allocation prerequisite</strong>
+      <p>
+        A case must have clinical approval before therapist
+        allocation. Further assessment, deferred and referred
+        cases must not be allocated for routine treatment.
+      </p>
+    </div>
+
+    <h3>Allocation Criteria</h3>
+
+    <div class="patient-grid">
+
+      <div class="patient-field">
+        <label>Clinical Service</label>
+        <select disabled>
+          <option>Select clinical service</option>
+          <option>Neuro Rehabilitation</option>
+          <option>Orthopaedic Rehabilitation</option>
+          <option>Geriatric Rehabilitation</option>
+          <option>Cardiopulmonary Rehabilitation</option>
+          <option>General Physiotherapy</option>
+        </select>
+      </div>
+
+      <div class="patient-field">
+        <label>Service Mode</label>
+        <select disabled>
+          <option>Select service mode</option>
+          <option>Home Visit</option>
+          <option>Clinic Appointment</option>
+        </select>
+      </div>
+
+      <div class="patient-field">
+        <label>Service Area</label>
+        <input disabled placeholder="Select approved service area">
+      </div>
+
+      <div class="patient-field">
+        <label>Therapist Qualification</label>
+        <input disabled placeholder="Required qualification">
+      </div>
+
+      <div class="patient-field">
+        <label>Visit Date</label>
+        <input type="date" disabled>
+      </div>
+
+      <div class="patient-field">
+        <label>Visit Time</label>
+        <input type="time" disabled>
+      </div>
+
+    </div>
+
+    <button class="primary-btn" type="button" disabled>
+      Allocation — Backend Pending
+    </button>
+
+  </section>
+
+  <h3 class="section-title">Allocation Workflow</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">🩺</div>
+      <h3>Clinical Approval</h3>
+      <p>Confirm that the case has been approved by the clinical team.</p>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🎓</div>
+      <h3>Qualification Match</h3>
+      <p>Match therapist skills and qualifications to clinical needs.</p>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📍</div>
+      <h3>Area Match</h3>
+      <p>Check service-area coverage and travel feasibility.</p>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🗓️</div>
+      <h3>Availability Check</h3>
+      <p>Check therapist schedule before confirming a visit.</p>
+    </div>
+
+  </section>
+
+  <div class="notice">
+    <strong>Development notice:</strong>
+    This is a non-functional interface preview.
+    Do not enter real patient or employee information.
+    Secure authentication, database integration and access
+    permissions are required before operational use.
+  </div>
+
+</main>
+
+</body>
+</html>
