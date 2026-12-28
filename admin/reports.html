@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rehab+ | Reports & Analytics</title>
+  <link rel="stylesheet" href="admin.css">
+
+  <style>
+    .report-card {
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .report-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .report-field label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .report-field input,
+    .report-field select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dce5e5;
+      border-radius: 7px;
+      background: #f8fafb;
+      font-size: 14px;
+    }
+
+    .report-table-wrap {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #e3eaea;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .report-table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+    }
+
+    .report-table th,
+    .report-table td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #edf0f0;
+      font-size: 13px;
+    }
+
+    .report-table th {
+      background: #f4f8f8;
+    }
+
+    .report-notice {
+      background: #eaf4f3;
+      color: #075c58;
+      padding: 15px;
+      border-radius: 9px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .report-placeholder {
+      min-height: 150px;
+      border: 1px dashed #b8cecb;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: #f8fbfb;
+      color: #52706c;
+      margin-top: 15px;
+    }
+
+    @media(max-width:600px) {
+      .report-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="module-topbar">
+  <a href="index.html">← Back to Dashboard</a>
+  <span>REHAB+</span>
+</div>
+
+<header class="admin-header">
+  <div>
+    <div class="brand">REHAB<span>+</span></div>
+    <p>Central Analytics & Reporting</p>
+  </div>
+  <div>
+    <strong>Super Admin</strong>
+    <p>Reports Module Preview</p>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <section class="welcome">
+    <h2>Reports & Analytics</h2>
+    <p>Monitor operational performance, clinical activity, workforce productivity and financial results across the Rehab+ network.</p>
+  </section>
+
+  <h3 class="section-title">Network Performance Overview</h3>
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <p>Total Clinics</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Total Patients</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Total Employees</p>
+      <h3>--</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Total Revenue</p>
+      <h3>₹--</h3>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Report Filters</h3>
+
+  <section class="report-card">
+
+    <h3>Generate Network Report</h3>
+
+    <div class="report-grid">
+
+      <div class="report-field">
+        <label>Report Category</label>
+        <select disabled>
+          <option>Select category</option>
+          <option>Clinical Performance</option>
+          <option>Patient Activity</option>
+          <option>Employee Performance</option>
+          <option>Financial Performance</option>
+          <option>Clinic Performance</option>
+          <option>Home Rehabilitation</option>
+        </select>
+      </div>
+
+      <div class="report-field">
+        <label>Reporting Unit</label>
+        <select disabled>
+          <option>Entire Network</option>
+          <option>Individual Clinic</option>
+          <option>Home-Service Zone</option>
+        </select>
+      </div>
+
+      <div class="report-field">
+        <label>Start Date</label>
+        <input type="date" disabled>
+      </div>
+
+      <div class="report-field">
+        <label>End Date</label>
+        <input type="date" disabled>
+      </div>
+
+    </div>
+
+    <p>
+      <button type="button" disabled>
+        Generate Report — Backend Pending
+      </button>
+    </p>
+
+  </section>
+
+  <h3 class="section-title">Analytics Categories</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">🏥</div>
+      <h3>Clinic Performance</h3>
+      <p>Compare clinic activity, utilisation and operational performance.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">👥</div>
+      <h3>Patient Analytics</h3>
+      <p>Monitor registrations, enquiries, active cases and retention.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🩺</div>
+      <h3>Clinical Outcomes</h3>
+      <p>Review documented functional progress and clinical outcomes.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">👨‍⚕️</div>
+      <h3>Employee Analytics</h3>
+      <p>Review attendance, workload and service delivery.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">🏠</div>
+      <h3>Home Visit Analytics</h3>
+      <p>Monitor visit completion, service coverage and cancellations.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">💰</div>
+      <h3>Financial Analytics</h3>
+      <p>Analyse revenue, expenses, collections and operating margins.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Network Trends</h3>
+
+  <section class="report-card">
+
+    <h3>Operational Performance Chart</h3>
+
+    <div class="report-placeholder">
+      <div style="font-size:32px;">📊</div>
+      <strong>Analytics visualisation pending</strong>
+      <p>Patient growth, appointment trends and network performance will appear here once connected to the database.</p>
+    </div>
+
+  </section>
+
+  <h3 class="section-title">Report Register</h3>
+
+  <div class="report-table-wrap">
+
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Report ID</th>
+          <th>Report Name</th>
+          <th>Reporting Period</th>
+          <th>Generated By</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>--</td>
+          <td>Report records pending</td>
+          <td>--</td>
+          <td>--</td>
+          <td>Pending</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <h3 class="section-title">Export & Documentation</h3>
+
+  <section class="module-grid">
+
+    <div class="module-card">
+      <div class="module-icon">📄</div>
+      <h3>PDF Reports</h3>
+      <p>Generate downloadable network reports.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📊</div>
+      <h3>Excel Reports</h3>
+      <p>Export structured operational and financial reports.</p>
+      <span class="status">Planned</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-icon">📈</div>
+      <h3>Performance Dashboard</h3>
+      <p>View key performance indicators across the network.</p>
+      <span class="status">Planned</span>
+    </div>
+
+  </section>
+
+  <div class="report-notice">
+    <strong>Development notice:</strong>
+    This is a non-functional interface preview.
+    No reporting data is being retrieved or stored.
+    Secure database access, role-based permissions and
+    appropriate data aggregation are required before use.
+    Clinical and financial reports must only be available
+    to authorised personnel.
+  </div>
+
+</main>
+
+</body>
+</html>
